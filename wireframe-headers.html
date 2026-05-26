@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframes · Шапки · Пушистый Контур</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #EFEEEC;
+    color: #2A2A2A;
+    line-height: 1.5;
+    padding: 24px;
+  }
+  .wrap { max-width: 1700px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 8px; font-weight: 800; }
+  .subtitle { color: #6A6A6A; font-size: 15px; margin-bottom: 32px; }
+
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .section__head { margin-bottom: 20px; }
+  .section__num {
+    display: inline-block;
+    background: #2C7A7A; color: #fff;
+    padding: 4px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .section__title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .section__desc { color: #555; font-size: 14px; max-width: 720px; }
+
+  /* Устройства */
+  .device-row {
+    display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;
+    margin-top: 24px;
+  }
+  .device {
+    background: #1A1A1A;
+    padding: 12px;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    position: relative;
+  }
+  .device-mac { width: 100%; max-width: 1512px; padding: 18px; border-radius: 14px; }
+  .device-iphone { width: calc(393px + 24px); border-radius: 36px; padding: 12px; }
+  .device-xiaomi { width: calc(412px + 24px); border-radius: 28px; padding: 12px; }
+
+  .device__screen {
+    background: #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .device-mac .device__screen { border-radius: 8px; min-height: 540px; }
+  .device-iphone .device__screen { border-radius: 26px; min-height: 540px; }
+  .device-xiaomi .device__screen { border-radius: 18px; min-height: 540px; }
+
+  .device__label {
+    color: #888; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    text-align: center; padding: 8px 0 0;
+    font-weight: 600;
+  }
+
+  /* Notch у iPhone */
+  .device-iphone .device__screen::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 26px;
+    background: #1A1A1A; border-radius: 14px; z-index: 10;
+  }
+
+  /* Status bar */
+  .statusbar {
+    height: 44px;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-size: 13px; font-weight: 600;
+    color: #1A1A1A;
+    background: #FAF4EA;
+  }
+  .statusbar-mac { display: none; }
+  .device-mac .statusbar { display: none; }
+
+  /* ============================== */
+  /* ============== WIREFRAME ШАПКИ === */
+  /* ============================== */
+
+  /* Базовая шапка (lo-fi grey blocks) */
+  .header-mock {
+    background: #FAF4EA;
+    border-bottom: 1px dashed #B0B0B0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+  }
+  .header-mock.compact { padding: 10px 16px; gap: 8px; }
+
+  /* Группы внутри шапки */
+  .h-spacer { flex: 1; }
+
+  /* Серые плейсхолдеры */
+  .ph {
+    background: #DDD;
+    border: 1px dashed #999;
+    border-radius: 4px;
+    color: #555;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .ph-logo { background: transparent; border: none; padding: 0; }
+  .ph-logo img { display: block; }
+  .ph-icon { width: 44px; height: 44px; }
+  .ph-icon-sm { width: 40px; height: 40px; }
+  .ph-btn { padding: 10px 20px; background: #4A4A4A; color: #fff; border: none; font-weight: 700; }
+  .ph-btn-pill { border-radius: 999px; padding: 8px 14px; }
+
+  .ph-text-block {
+    background: transparent;
+    border: none;
+    display: flex; flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    font-size: 13px;
+    color: #222;
+    gap: 2px;
+  }
+  .ph-text-block.left { align-items: flex-start; text-align: left; }
+  .ph-text-block strong { font-size: 16px; color: #1A1A1A; }
+  .ph-text-block small { font-size: 11px; color: #777; }
+
+  .ph-socials { display: flex; gap: 6px; }
+  .ph-soc { width: 28px; height: 28px; border-radius: 50%; background: #DDD; border: 1px dashed #999; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+
+  /* SVG-иконки в шапке */
+  .icon-btn {
+    width: 44px; height: 44px;
+    border: 1px solid #D0D0D0;
+    border-radius: 8px;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .icon-btn svg { width: 22px; height: 22px; stroke: #333; }
+  .icon-btn.avatar { padding: 0; border-radius: 50%; background: #C0C0C0; overflow: hidden; }
+  .icon-btn.avatar::after { content: '👤'; font-size: 22px; }
+
+  /* Меню навигации (desktop) */
+  .nav-mock {
+    display: flex; gap: 24px; align-items: center;
+  }
+  .nav-link {
+    font-size: 14px; color: #444; font-weight: 500;
+    padding: 4px 0;
+  }
+
+  /* Бейджи Я.Карт */
+  .badge-mock {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: #FFF; border: 2px solid #2C7A7A;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; line-height: 1;
+    color: #2C7A7A; font-weight: 700;
+  }
+  .badge-mock span { font-size: 8px; }
+  .badge-mock strong { font-size: 10px; }
+
+  /* Бургер (3 полосы) */
+  .burger {
+    width: 44px; height: 44px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+    border: 1px solid #D0D0D0;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .burger span {
+    width: 18px; height: 2px; background: #333; border-radius: 2px;
+  }
+
+  /* Hero-плейсхолдер под шапкой */
+  .hero-ph {
+    height: 240px;
+    background:
+      linear-gradient(135deg, #E8D6BB 0%, #FAF4EA 50%, #E8D6BB 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #888;
+    font-size: 13px;
+    border-bottom: 1px dashed #B0B0B0;
+    font-style: italic;
+  }
+  .hero-ph-mobile { height: 180px; }
+
+  /* Аннотации */
+  .annotations {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: #F8F8F6;
+    border-radius: 8px;
+    border-left: 3px solid #2C7A7A;
+  }
+  .annotations h4 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #2C7A7A; margin-bottom: 8px;
+  }
+  .annotations ul { list-style: none; }
+  .annotations li {
+    padding: 4px 0; font-size: 13px; color: #444;
+    padding-left: 16px; position: relative;
+  }
+  .annotations li::before {
+    content: '→'; position: absolute; left: 0; color: #2C7A7A;
+  }
+  .annotations .num {
+    background: #2C7A7A; color: #fff;
+    padding: 1px 6px; border-radius: 3px; font-size: 11px; font-weight: 700;
+    margin-right: 6px;
+  }
+
+  /* Цветные метки */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #E8D6BB; color: #5A4A2A;
+    border-radius: 4px; font-size: 11px; font-weight: 600;
+  }
+  .tag-green { background: #C8E0D8; color: #1F5959; }
+  .tag-red { background: #F0CCC8; color: #8B3A2E; }
+
+  /* Маленькие пометки */
+  .size-tag {
+    position: absolute;
+    top: -8px; right: 12px;
+    background: #2C7A7A; color: #fff;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 4px;
+    z-index: 20;
+  }
+
+  /* Заголовок над парой устройств */
+  .device-pair-title {
+    font-size: 14px; font-weight: 600; color: #444;
+    margin-bottom: 12px; padding-left: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <h1>📐 Wireframes · Шапки сайта</h1>
+  <p class="subtitle">
+    Сравнение двух подходов под три устройства: MacBook Pro 14" (1512×982), iPhone 16 (393×852), Xiaomi 15 Ultra (412×919).
+    Mobile-first — мобильные шапки спроектированы первыми, десктоп — расширенная версия.
+  </p>
+
+  <!-- ============================== -->
+  <!-- V1 DESKTOP ===================== -->
+  <!-- ============================== -->
+  <section class="section">
+    <div class="section__head">
+      <span class="section__num">V1 · DESKTOP · MACBOOK PRO 14"</span>
+      <h2 class="section__title">Классика: лого → воздух → номер с адресом → 📍 → бургер</h2>
+      <p class="section__desc">
+        Номер телефона как «главный оффер» в правой части. Под ним — адрес мелким шрифтом. Слева от бургера — отдельная иконка адреса, ведущая к карте.
+      </p>
+    </div>
+
+    <div class="device device-mac">
+      <span class="size-tag">1512px</span>
+      <div class="device__screen">
+
+        <div class="header-mock" style="padding: 16px 64px;">
+          <!-- Логотип -->
+          <a class="ph-logo" style="height:56px;">
+            <img src="assets/logo-v2.png" alt="Пушистый Контур" style="height:56px;width:auto;">
+          </a>
+
+          <div class="h-spacer"></div>
+
+          <!-- Номер телефона + адрес -->
+          <div class="ph-text-block">
+            <strong>📞 +7 (966) 933-00-72</strong>
+            <small>1-й Предпортовый проезд, 14 · Ежедневно 9:00–21:00</small>
+          </div>
+
+          <!-- 📍 -->
+          <button class="icon-btn" title="К контактам">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </button>
+
+          <!-- Бургер -->
+          <button class="burger"><span></span><span></span><span></span></button>
+        </div>
+
+        <div class="hero-ph">[ Hero — пудель + бейджи поверх ]</div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h4>Логика V1 desktop</h4>
+      <ul>
+        <li><span class="num">1</span> Логотип V2 (горизонтальный, реалистичный) — слева, высотой 56px</li>
+        <li><span class="num">2</span> Воздух (flex-spacer) визуально «выкидывает» телефон вправо — он читается как главное</li>
+        <li><span class="num">3</span> Номер кликабельный <code>tel:+79669330072</code> — на десктопе откроется FaceTime/Skype/системный звонок</li>
+        <li><span class="num">4</span> Адрес как мелкий supporting-текст под номером + часы работы</li>
+        <li><span class="num">5</span> 📍 — отдельная иконка, скролл к якорю <code>#kontakty</code></li>
+        <li><span class="num">6</span> Бургер — полноэкранное меню (десктопу обычно не нужен, но согласно вашему ТЗ — оставляем единый паттерн с мобайлом)</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================== -->
+  <!-- V1 MOBILE ===================== -->
+  <!-- ============================== -->
+  <section class="section">
+    <div class="section__head">
+      <span class="section__num">V1 · MOBILE · iPHONE 16 + XIAOMI 15 ULTRA</span>
+      <h2 class="section__title">Классика на телефоне — двухстрочная шапка</h2>
+      <p class="section__desc">
+        На мобайле «лого + телефон + адрес + 📍 + бургер» в одну строку не помещается. Делаем двухстрочную шапку: верхняя — логотип и бургер, нижняя — контакты. Высота 96–108px.
+      </p>
+    </div>
+
+    <div class="device-pair-title">iPhone 16 (393px) · Xiaomi 15 Ultra (412px) — структура одинаковая</div>
+    <div class="device-row">
+
+      <!-- iPhone 16 -->
+      <div class="device device-iphone">
+        <span class="size-tag">393px</span>
+        <div class="device__label" style="color:#aaa; position:absolute; top:-22px; left:0; right:0;">iPhone 16</div>
+        <div class="device__screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span style="font-size:11px;">●●● ●●● 5G ⚡100%</span>
+          </div>
+
+          <!-- V1 Mobile Header — две строки -->
+          <div style="background:#FAF4EA; border-bottom:1px dashed #B0B0B0;">
+            <!-- Строка 1: логотип + бургер -->
+            <div class="header-mock compact" style="border-bottom:1px solid #E8D6BB; padding: 10px 16px;">
+              <a class="ph-logo">
+                <img src="assets/logo-v2.png" alt="" style="height:36px;width:auto;">
+              </a>
+              <div class="h-spacer"></div>
+              <button class="burger"><span></span><span></span><span></span></button>
+            </div>
+            <!-- Строка 2: телефон, адрес, иконка -->
+            <div class="header-mock compact" style="padding: 8px 16px; border-bottom:none;">
+              <div class="ph-text-block left" style="font-size:12px;">
+                <strong style="font-size:14px;">📞 +7 (966) 933-00-72</strong>
+                <small>Предпортовый, 14 · 9–21</small>
+              </div>
+              <div class="h-spacer"></div>
+              <button class="icon-btn" style="width:36px;height:36px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-ph hero-ph-mobile">[ Hero мобильный ]</div>
+        </div>
+      </div>
+
+      <!-- Xiaomi 15 Ultra -->
+      <div class="device device-xiaomi">
+        <span class="size-tag">412px</span>
+        <div class="device__label" style="color:#aaa; position:absolute; top:-22px; left:0; right:0;">Xiaomi 15 Ultra</div>
+        <div class="device__screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span style="font-size:11px;">●●● ●●● 5G ⚡100%</span>
+          </div>
+
+          <div style="background:#FAF4EA; border-bottom:1px dashed #B0B0B0;">
+            <div class="header-mock compact" style="border-bottom:1px solid #E8D6BB; padding: 10px 16px;">
+              <a class="ph-logo">
+                <img src="assets/logo-v2.png" alt="" style="height:36px;width:auto;">
+              </a>
+              <div class="h-spacer"></div>
+              <button class="burger"><span></span><span></span><span></span></button>
+            </div>
+            <div class="header-mock compact" style="padding: 8px 16px; border-bottom:none;">
+              <div class="ph-text-block left" style="font-size:12px;">
+                <strong style="font-size:14px;">📞 +7 (966) 933-00-72</strong>
+                <small>Предпортовый, 14 · 9–21</small>
+              </div>
+              <div class="h-spacer"></div>
+              <button class="icon-btn" style="width:36px;height:36px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-ph hero-ph-mobile">[ Hero мобильный ]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h4>Логика V1 mobile</h4>
+      <ul>
+        <li><span class="num">1</span> Высота шапки <strong>~96px</strong> (две строки) — компромисс между «всё видно» и «контент не задушен»</li>
+        <li><span class="num">2</span> Логотип V2 36px высоты — крупно, но не дублирует Hero</li>
+        <li><span class="num">3</span> Номер всегда виден сразу при открытии — главный оффер</li>
+        <li><span class="num">4</span> Адрес сокращён: «Предпортовый, 14 · 9–21» — экономия места</li>
+        <li><span class="num">5</span> Бургер открывает полноэкранное меню</li>
+        <li><span class="num">6</span> Разница 19px между iPhone и Xiaomi даёт «воздух» справа от номера — структура одна</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================== -->
+  <!-- V2 DESKTOP ===================== -->
+  <!-- ============================== -->
+  <section class="section">
+    <div class="section__head">
+      <span class="section__num">V2 · DESKTOP · MACBOOK PRO 14"</span>
+      <h2 class="section__title">GitHub-стиль: бургер → лого → меню → номер → бейджи → 📍 → профиль</h2>
+      <p class="section__desc">
+        Под сайт с ЛК или мобильное приложение. Аватарка справа — универсальный паттерн соцсетей. Бейджи Я.Карт в шапке как постоянное доказательство признания.
+      </p>
+    </div>
+
+    <div class="device device-mac">
+      <span class="size-tag">1512px</span>
+      <div class="device__screen">
+
+        <div class="header-mock" style="padding: 14px 48px;">
+          <!-- Бургер слева -->
+          <button class="burger"><span></span><span></span><span></span></button>
+
+          <!-- Логотип -->
+          <a class="ph-logo">
+            <img src="assets/logo-v2.png" alt="" style="height:44px;width:auto;">
+          </a>
+
+          <!-- Навигация (опционально для desktop) -->
+          <nav class="nav-mock" style="margin-left:32px;">
+            <a class="nav-link">Услуги</a>
+            <a class="nav-link">Работы</a>
+            <a class="nav-link">Мастер</a>
+            <a class="nav-link">Отзывы</a>
+          </nav>
+
+          <div class="h-spacer"></div>
+
+          <!-- Номер -->
+          <a class="ph-text-block" style="margin-right:8px;">
+            <strong>📞 +7 (966) 933-00-72</strong>
+            <small>Ежедневно 9:00–21:00</small>
+          </a>
+
+          <!-- Бейджи Я.Карт -->
+          <a class="badge-mock" title="Хорошее место 2025">
+            <span>🏅</span><strong>25</strong>
+          </a>
+          <a class="badge-mock" title="Хорошее место 2026">
+            <span>🏅</span><strong>26</strong>
+          </a>
+
+          <!-- 📍 -->
+          <button class="icon-btn" title="К контактам">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </button>
+
+          <!-- Профиль -->
+          <button class="icon-btn avatar" title="Личный кабинет"></button>
+        </div>
+
+        <div class="hero-ph">[ Hero — пудель + бейджи поверх ИЛИ без бейджей если они в шапке ]</div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h4>Логика V2 desktop</h4>
+      <ul>
+        <li><span class="num">1</span> Бургер слева — даже когда видно меню, бургер открывает <strong>расширенное</strong> (например, личные разделы ЛК)</li>
+        <li><span class="num">2</span> Логотип V2 — 44px высоты, компактнее чем V1, чтобы оставалось место под навигацию</li>
+        <li><span class="num">3</span> Inline-навигация — рядом с лого (Услуги, Работы, Мастер, Отзывы)</li>
+        <li><span class="num">4</span> Номер кликабельный, без «📞 — 8 800»-громоздкости, формат стандартный</li>
+        <li><span class="num">5</span> <strong>Бейджи 2025 + 2026</strong> — кружки с лавровым венком в фирменной бирюзе. На клике — скролл к <code>#map</code></li>
+        <li><span class="num">6</span> 📍 — иконка к контактам</li>
+        <li><span class="num">7</span> Аватарка справа: не залогинен → выпадашка «Войти», залогинен → фото и переход в ЛК</li>
+        <li><span class="num">8</span> ВАЖНО: если бейджи в шапке — <strong>в Hero их убираем</strong>, иначе дубль</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================== -->
+  <!-- V2-A MOBILE (только иконки) === -->
+  <!-- ============================== -->
+  <section class="section">
+    <div class="section__head">
+      <span class="section__num">V2-A · MOBILE · «Чистый GitHub»</span>
+      <h2 class="section__title">Только иконки — без текста бренда в шапке</h2>
+      <p class="section__desc">
+        Логотип-иконка (только мордочки, без леттеринга), 4 функциональные иконки. Тап-таргеты 44×44px. Высота шапки 60–64px — не отнимает место у контента.
+      </p>
+    </div>
+
+    <div class="device-pair-title">iPhone 16 (393px) · Xiaomi 15 Ultra (412px) — структура идентична</div>
+    <div class="device-row">
+
+      <!-- iPhone 16 -->
+      <div class="device device-iphone">
+        <span class="size-tag">393px</span>
+        <div class="device__label" style="color:#aaa; position:absolute; top:-22px; left:0; right:0;">iPhone 16</div>
+        <div class="device__screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span style="font-size:11px;">●●● ●●● 5G ⚡100%</span>
+          </div>
+
+          <div class="header-mock" style="padding:8px 12px; gap:8px;">
+            <!-- Бургер -->
+            <button class="burger" style="width:40px;height:40px;"><span></span><span></span><span></span></button>
+
+            <!-- Лого-иконка -->
+            <a class="ph-logo">
+              <img src="assets/logo-icon.png" alt="" style="height:36px;width:auto;">
+            </a>
+
+            <div class="h-spacer"></div>
+
+            <!-- 📞 -->
+            <button class="icon-btn" style="width:40px;height:40px;" title="Позвонить">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+
+            <!-- 📍 -->
+            <button class="icon-btn" style="width:40px;height:40px;" title="К контактам">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </button>
+
+            <!-- Профиль -->
+            <button class="icon-btn avatar" style="width:40px;height:40px;" title="ЛК"></button>
+          </div>
+
+          <div class="hero-ph hero-ph-mobile">[ Hero мобильный — больше места ]</div>
+        </div>
+      </div>
+
+      <!-- Xiaomi 15 Ultra -->
+      <div class="device device-xiaomi">
+        <span class="size-tag">412px</span>
+        <div class="device__label" style="color:#aaa; position:absolute; top:-22px; left:0; right:0;">Xiaomi 15 Ultra</div>
+        <div class="device__screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span style="font-size:11px;">●●● ●●● 5G ⚡100%</span>
+          </div>
+
+          <div class="header-mock" style="padding:8px 12px; gap:10px;">
+            <button class="burger" style="width:40px;height:40px;"><span></span><span></span><span></span></button>
+            <a class="ph-logo">
+              <img src="assets/logo-icon.png" alt="" style="height:36px;width:auto;">
+            </a>
+            <div class="h-spacer"></div>
+            <button class="icon-btn" style="width:40px;height:40px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+            <button class="icon-btn" style="width:40px;height:40px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </button>
+            <button class="icon-btn avatar" style="width:40px;height:40px;"></button>
+          </div>
+
+          <div class="hero-ph hero-ph-mobile">[ Hero мобильный ]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h4>Логика V2-A mobile</h4>
+      <ul>
+        <li><span class="num">1</span> Высота шапки <strong>~56px</strong> — самая компактная</li>
+        <li><span class="num">2</span> Лого-иконка (только мордочки пёс+кот) высотой 36px — узнаваема, не дублирует Hero</li>
+        <li><span class="num">3</span> Бренд «Пушистый Контур» не повторяется в шапке — он уже виден в title и в Hero под шапкой</li>
+        <li><span class="num">4</span> 📞 → системный диалер (<code>tel:</code>)</li>
+        <li><span class="num">5</span> 📍 → скролл к <code>#kontakty</code></li>
+        <li><span class="num">6</span> Профиль: не залогинен → «Войти», залогинен → фото и ЛК</li>
+        <li><span class="num">7</span> <strong>Бейджи Я.Карт — в Hero поверх пуделя</strong>, не в шапке</li>
+        <li><span class="num">8</span> Все иконки 40×40px (тап-таргет с padding 44px) — соответствует Apple HIG и Material Design</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================== -->
+  <!-- V2-B MOBILE (горизонт. лого) == -->
+  <!-- ============================== -->
+  <section class="section">
+    <div class="section__head">
+      <span class="section__num">V2-B · MOBILE · С названием бренда</span>
+      <h2 class="section__title">Горизонтальный логотип с текстом «Пушистый Контур»</h2>
+      <p class="section__desc">
+        Логотип V2 (пёс+кот + текст) высотой 40px вместо 36px компактной иконки. Бренд читается, но уже меньше места под иконки — одна из правых иконок (📞 или 📍) уйдёт в гамбургер.
+      </p>
+    </div>
+
+    <div class="device-pair-title">iPhone 16 (393px) · Xiaomi 15 Ultra (412px)</div>
+    <div class="device-row">
+
+      <!-- iPhone 16 -->
+      <div class="device device-iphone">
+        <span class="size-tag">393px</span>
+        <div class="device__label" style="color:#aaa; position:absolute; top:-22px; left:0; right:0;">iPhone 16</div>
+        <div class="device__screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span style="font-size:11px;">●●● ●●● 5G ⚡100%</span>
+          </div>
+
+          <div class="header-mock" style="padding:8px 12px; gap:6px;">
+            <button class="burger" style="width:40px;height:40px;"><span></span><span></span><span></span></button>
+            <a class="ph-logo" style="flex-shrink:1; min-width:0; overflow:hidden;">
+              <img src="assets/logo-v2.png" alt="" style="height:36px;width:auto;max-width:100%;">
+            </a>
+            <div class="h-spacer"></div>
+            <!-- На 393px влазит только 2 правые иконки -->
+            <button class="icon-btn" style="width:40px;height:40px;" title="Позвонить">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+            <button class="icon-btn avatar" style="width:40px;height:40px;"></button>
+          </div>
+          <div style="background:#FFFAE6; padding:4px 12px; font-size:11px; color:#8B6914; border-bottom:1px dashed #B0B0B0;">
+            ⚠ На 393px <strong>📍 уходит в бургер</strong> — иначе тесно
+          </div>
+
+          <div class="hero-ph hero-ph-mobile">[ Hero мобильный ]</div>
+        </div>
+      </div>
+
+      <!-- Xiaomi 15 Ultra -->
+      <div class="device device-xiaomi">
+        <span class="size-tag">412px</span>
+        <div class="device__label" style="color:#aaa; position:absolute; top:-22px; left:0; right:0;">Xiaomi 15 Ultra</div>
+        <div class="device__screen">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span style="font-size:11px;">●●● ●●● 5G ⚡100%</span>
+          </div>
+
+          <div class="header-mock" style="padding:8px 12px; gap:6px;">
+            <button class="burger" style="width:40px;height:40px;"><span></span><span></span><span></span></button>
+            <a class="ph-logo" style="flex-shrink:1; min-width:0; overflow:hidden;">
+              <img src="assets/logo-v2.png" alt="" style="height:36px;width:auto;max-width:100%;">
+            </a>
+            <div class="h-spacer"></div>
+            <button class="icon-btn" style="width:40px;height:40px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </button>
+            <button class="icon-btn" style="width:40px;height:40px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </button>
+            <button class="icon-btn avatar" style="width:40px;height:40px;"></button>
+          </div>
+          <div style="background:#E6F4ED; padding:4px 12px; font-size:11px; color:#1F5959; border-bottom:1px dashed #B0B0B0;">
+            ✓ На 412px <strong>📍 помещается</strong> — комфортно
+          </div>
+
+          <div class="hero-ph hero-ph-mobile">[ Hero мобильный ]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="annotations">
+      <h4>Логика V2-B mobile</h4>
+      <ul>
+        <li><span class="num">1</span> Бренд читается в шапке — для тех, кто пришёл по ссылке и хочет убедиться, что попал куда нужно</li>
+        <li><span class="num">2</span> Высота шапки <strong>~56px</strong> — такая же как V2-A</li>
+        <li><span class="num">3</span> <strong>Адаптивная проблема:</strong> на 393px (iPhone 16) одна иконка <strong>не помещается</strong> рядом с лого</li>
+        <li><span class="num">4</span> Решение: 📍 уходит в гамбургер, в шапке только 📞 и профиль</li>
+        <li><span class="num">5</span> На 412px (Xiaomi) и шире — все 3 иконки помещаются комфортно</li>
+        <li><span class="num">6</span> Альтернатива: <strong>scroll-shrink</strong> — при скролле шапка ужимается до иконки + иконок (как V2-A)</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================== -->
+  <!-- ИТОГИ И СРАВНЕНИЕ ============= -->
+  <!-- ============================== -->
+  <section class="section" style="background:#FAF4EA;">
+    <h2 class="section__title">📊 Сравнение вариантов — что когда брать</h2>
+
+    <table style="width:100%; border-collapse:collapse; margin-top:16px; font-size:14px;">
+      <thead>
+        <tr style="background:#fff; text-align:left;">
+          <th style="padding:12px; border:1px solid #D0C5A8;">Критерий</th>
+          <th style="padding:12px; border:1px solid #D0C5A8;">V1</th>
+          <th style="padding:12px; border:1px solid #D0C5A8;">V2-A</th>
+          <th style="padding:12px; border:1px solid #D0C5A8;">V2-B</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Главный сценарий</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Публичный сайт-визитка</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Сайт + ЛК + приложение</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Сайт + ЛК + приложение</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Номер видно сразу</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-green">Да, текстом</span></td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-red">Только иконка</span></td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-red">Только иконка</span></td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Бренд в шапке</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-green">Да (логотип V2)</span></td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag">Иконка-пиктограмма</span></td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-green">Да + текст</span></td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Высота шапки на мобайле</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">96px (две строки)</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">56px</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">56px</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Бейджи Я.Карт</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">В Hero</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">В Hero</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">В шапке</td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">ЛК-логика</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Кнопка в меню</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-green">Аватарка в шапке</span></td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-green">Аватарка в шапке</span></td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Адаптивные проблемы</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Нет</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Нет</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;"><span class="tag tag-red">Тесно на 393px</span></td>
+        </tr>
+        <tr>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Когда выбрать</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Аудитория «звонит» (50+, владельцы пожилых питомцев)</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Когда есть ЛК, аудитория молодая, ценим простоту</td>
+          <td style="padding:10px; border:1px solid #D0C5A8;">Когда важно «вижу бренд» + ЛК</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="annotations" style="border-left-color:#D17A4A; background:#FFF8F0; margin-top:24px;">
+      <h4 style="color:#D17A4A;">Рекомендация</h4>
+      <ul>
+        <li><span class="num" style="background:#D17A4A;">→</span> <strong>Сейчас (нет ЛК):</strong> V1 — публичный сайт-визитка, номер телефона главный</li>
+        <li><span class="num" style="background:#D17A4A;">→</span> <strong>Когда появится ЛК:</strong> переходим на V2-A — чисто и просторно</li>
+        <li><span class="num" style="background:#D17A4A;">→</span> V2-B — только если показ бренда в шапке важнее простоты. Для груминга обычно — нет.</li>
+      </ul>
+    </div>
+
+  </section>
+
+</div>
+
+</body>
+</html>
